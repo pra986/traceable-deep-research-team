@@ -114,7 +114,7 @@ def test_email_failure_report_survival() -> None:
             follow_up_questions=[],
         )
 
-    async def failing_emailer(_recipient: str, _report: ResearchReportData) -> None:
+    async def failing_emailer(_report: ResearchReportData) -> None:
         raise ConnectionError("SMTP server unavailable")
 
     manager = TraceableResearchManager(
@@ -124,7 +124,7 @@ def test_email_failure_report_survival() -> None:
         emailer=failing_emailer,
     )
     report = asyncio.run(
-        manager.run("email resilience", recipient="reader@example.com")
+        manager.run("email resilience")
     )
 
     assert report.short_summary == "Report survives email error."
